@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wokas DocuFlow</title>
+    <!-- Laadt echte Google Fonts in! -->
+    <link href="https://googleapis.com" rel="stylesheet">
+</head>
+<body style="font-family: 'Roboto', sans-serif; background-color: #f3f2f1; margin: 0; padding: 0;">
+
+    <!-- Bovenste Word/Docs-stijl titelbalk -->
+    <div style="background: #185abd; color: white; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+            <span style="font-size: 22px; font-weight: bold;">📘 Wokas DocuFlow</span>
+            <input type="text" id="doc-titel" value="Naamloos document" style="padding: 6px 12px; font-size: 15px; border-radius: 6px; border: none; font-weight: bold; color: #202124;">
+        </div>
+        <span id="status-tekst" style="font-size: 13px; color: #d0e1fd;">✅ Automatisch opgeslagen</span>
+    </div>
+
+    <!-- Het "Lint" (de werkbalk net als in Word!) -->
+    <div style="background: white; padding: 10px 15px; border-bottom: 1px solid #d2d0ce; display: flex; justify-content: center; align-items: center; gap: 8px; flex-wrap: wrap; position: sticky; top: 0; z-index: 10;">
+        
+        <!-- Google Fonts kiezer -->
+        <select id="font-kiezer" onchange="veranderFont(this.value)" style="padding: 7px 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; cursor: pointer;">
+            <option value="'Roboto', sans-serif">Roboto (Standaard)</option>
+            <option value="'Montserrat', sans-serif">Montserrat (Modern)</option>
+            <option value="'Playfair Display', serif">Playfair Display (Klassiek)</option>
+            <option value="'Comic Neue', cursive">Comic Neue (Speels)</option>
+            <option value="'Lobster', cursive">Lobster (Sierlijk)</option>
+            <option value="'Courier Prime', monospace">Courier Prime (Typemachine)</option>
+        </select>
+
+        <!-- Tekstgrootte -->
+        <select onchange="maakOp('fontSize', this.value)" style="padding: 7px 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; cursor: pointer;">
+            <option value="3">Normaal</option>
+            <option value="5">Groot (Kop)</option>
+            <option value="6">Extra Groot</option>
+            <option value="2">Klein</option>
+        </select>
+
+        <!-- Opmaakknoppen -->
+        <button onclick="maakOp('bold')" style="padding: 7px 12px; font-weight: bold; border: 1px solid #ccc; background: #faf9f8; border-radius: 6px; cursor: pointer;">B</button>
+        <button onclick="maakOp('italic')" style="padding: 7px 12px; font-style: italic; border: 1px solid #ccc; background: #faf9f8; border-radius: 6px; cursor: pointer;">I</button>
+        <button onclick="maakOp('underline')" style="padding: 7px 12px; text-decoration: underline; border: 1px solid #ccc; background: #faf9f8; border-radius: 6px; cursor: pointer;">U</button>
+        
+        <!-- Tekstkleur -->
+        <input type="color" onchange="maakOp('foreColor', this.value)" title="Tekstkleur" style="width: 34px; height: 32px; border: 1px solid #ccc; border-radius: 6px; cursor: pointer; padding: 2px;">
+
+        <!-- Uitlijnen -->
+        <button onclick="maakOp('justifyLeft')" title="Links uitlijnen" style="padding: 7px 10px; border: 1px solid #ccc; background: #faf9f8; border-radius: 6px; cursor: pointer;">⬅️</button>
+        <button onclick="maakOp('justifyCenter')" title="Centreren" style="padding: 7px 10px; border: 1px solid #ccc; background: #faf9f8; border-radius: 6px; cursor: pointer;">↔️</button>
+
+        <span style="color: #ccc;">|</span>
+
+        <!-- Export-knoppen (.txt, .html en .pdf!) -->
+        <button onclick="downloadTxt()" style="padding: 7px 12px; background: #e1dfdd; color: #202124; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">📄 .TXT</button>
+        <button onclick="downloadHtml()" style="padding: 7px 12px; background: #ff6f00; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">🌐 .HTML</button>
+        <button onclick="downloadPdf()" style="padding: 7px 12px; background: #d83b01; color: white; border: none; border-radius: 6px; font-weight: bold; cursor: pointer;">📕 .PDF</button>
+        <button onclick="nieuwBlad()" style="padding: 7px 10px; background: #f3f2f1; color: #a4262c; border: 1px solid #ccc; border-radius: 6px; font-weight: bold; cursor: pointer;">🗑️</button>
+    </div>
+
+    <!-- Het echte Word A4-schrijfblad -->
+    <div style="padding: 25px 15px;">
+        <div id="a4-blad" contenteditable="true" style="max-width: 794px; min-height: 900px; margin: 0 auto; background: white; padding: 50px; box-shadow: 0 4px 16px rgba(0,0,0,0.12); text-align: left; font-size: 16px; line-height: 1.6; outline: none; box-sizing: border-box;">
+            <h1>Welkom in Wokas DocuFlow!</h1>
+            <p>Typ hier je verslag, verhaal of webpagina. Kies bovenaan een Google Font en download je werk als <b>.TXT</b>, <b>.HTML</b> of <b>.PDF</b>!</p>
+        </div>
+    </div>
+
+    <script src="docuflow.js"></script>
+</body>
+</html>
